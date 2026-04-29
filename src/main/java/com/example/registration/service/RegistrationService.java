@@ -8,6 +8,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -99,5 +102,48 @@ public class RegistrationService {
             }
             registrationRepository.deleteById(id);
         }
+    }
+    
+    /**
+     * 根据条件组合查询报名记录
+     */
+    public List<Registration> searchRegistrations(Long programId, String name, 
+                                                    LocalDate startDate, LocalDate endDate) {
+        // 转换日期为时间
+        LocalDateTime startTime = null;
+        LocalDateTime endTime = null;
+        
+        if (startDate != null) {
+            startTime = startDate.atStartOfDay();
+        }
+        
+        if (endDate != null) {
+            endTime = endDate.atTime(LocalTime.MAX);
+        }
+        
+        // 处理空字符串
+        String searchName = (name != null && !name.trim().isEmpty()) ? name.trim() : null;
+        
+        // 调用组合查询
+        return registrationRepository.findByConditions(programId, searchName, startTime, endTime);
+    }
+    
+    /**
+     * 按时间范围查询报名记录
+     */
+    public List<Registration> getRegistrationsByDateRange(LocalDate startDate, LocalDate endDate) {
+        if (startDate == null || endDate == null) {
+            return getAllRegistrations();
+        }
+        LocalDateTime startTime = startDate.atStartOfDay();
+        LocalDateTime endTime = endDate.atTime(LocalTime.MAX);
+        return registrationRepository.findByRegistrationTimeBetween(startTime, endTime);
+    }
+    
+    /**
+     * 按项目ID查询报名记录
+     */
+    public List<Registration> getRegistrationsByProgramId(Long programId) {
+        return registrationRepository.findByProgramId(programId);
     }
 }

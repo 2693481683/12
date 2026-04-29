@@ -12,16 +12,17 @@
         
         body {
             font-family: 'Microsoft YaHei', Arial, sans-serif;
-            background-color: #f5f5f5;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             padding: 20px;
+            min-height: 100vh;
         }
         
         .container {
             background-color: white;
             padding: 40px;
-            border-radius: 10px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            max-width: 800px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            max-width: 700px;
             margin: 0 auto;
         }
         
@@ -29,18 +30,33 @@
             color: #333;
             margin-bottom: 30px;
             text-align: center;
-            font-size: 2em;
+            font-size: 1.8em;
+            font-weight: 600;
+        }
+        
+        .form-section {
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            color: #4a5568;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+            font-weight: 600;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e2e8f0;
         }
         
         .form-group {
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
         
         label {
             display: block;
-            margin-bottom: 8px;
-            color: #555;
-            font-weight: bold;
+            margin-bottom: 6px;
+            color: #4a5568;
+            font-weight: 500;
+            font-size: 0.95em;
         }
         
         input[type="text"],
@@ -48,19 +64,30 @@
         select,
         textarea {
             width: 100%;
-            padding: 12px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
+            padding: 12px 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
             font-size: 1em;
-            transition: border-color 0.3s;
+            transition: all 0.3s ease;
+            background-color: #f8fafc;
         }
         
         input[type="text"]:focus,
         input[type="email"]:focus,
         select:focus,
         textarea:focus {
-            border-color: #007bff;
+            border-color: #667eea;
+            background-color: white;
             outline: none;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        input[type="text"].error,
+        input[type="email"].error,
+        select.error,
+        textarea.error {
+            border-color: #e53e3e;
+            background-color: #fff5f5;
         }
         
         textarea {
@@ -69,125 +96,365 @@
         }
         
         .btn {
-            padding: 12px 30px;
-            background-color: #007bff;
+            padding: 14px 35px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             color: white;
             border: none;
-            border-radius: 5px;
+            border-radius: 8px;
             cursor: pointer;
             font-size: 1em;
-            transition: background-color 0.3s;
+            font-weight: 500;
+            transition: all 0.3s ease;
             margin-right: 10px;
         }
         
-        .btn:hover {
-            background-color: #0056b3;
+        .btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
         }
         
         .btn-secondary {
-            background-color: #6c757d;
+            background: #718096;
         }
         
-        .btn-secondary:hover {
-            background-color: #5a6268;
+        .btn-secondary:hover:not(:disabled) {
+            background: #4a5568;
+            box-shadow: none;
         }
         
         .message {
-            padding: 15px;
-            margin-bottom: 20px;
-            border-radius: 5px;
+            padding: 15px 20px;
+            margin-bottom: 25px;
+            border-radius: 8px;
             text-align: center;
+            font-weight: 500;
         }
         
         .success {
-            background-color: #d4edda;
-            color: #155724;
-            border: 1px solid #c3e6cb;
+            background-color: #f0fff4;
+            color: #22543d;
+            border: 1px solid #9ae6b4;
         }
         
         .error {
-            background-color: #f8d7da;
-            color: #721c24;
-            border: 1px solid #f5c6cb;
+            background-color: #fff5f5;
+            color: #742a2a;
+            border: 1px solid #feb2b2;
         }
         
         .required {
-            color: red;
+            color: #e53e3e;
+            margin-left: 3px;
         }
         
         .button-group {
             text-align: center;
             margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
         }
         
-        .note {
-            color: #666;
-            font-size: 0.9em;
+        .error-message {
+            color: #e53e3e;
+            font-size: 0.85em;
             margin-top: 5px;
+            display: none;
+        }
+        
+        .error-message.show {
+            display: block;
+        }
+        
+        .quick-nav {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .quick-nav a {
+            color: #667eea;
+            text-decoration: none;
+            font-size: 0.9em;
+            margin: 0 10px;
+        }
+        
+        .quick-nav a:hover {
+            text-decoration: underline;
+        }
+        
+        .program-info {
+            background-color: #ebf4ff;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            font-size: 0.9em;
+            color: #2c5282;
+            display: none;
+        }
+        
+        .program-info.show {
+            display: block;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .form-group.half {
+            flex: 1;
+        }
+        
+        @media (max-width: 600px) {
+            .form-row {
+                flex-direction: column;
+            }
+            
+            .container {
+                padding: 25px 20px;
+            }
         }
     </style>
 </head>
 <body>
     <div class="container">
+        <div class="quick-nav">
+            <a href="/">← 返回首页</a>
+            <a href="/records">查看报名记录</a>
+        </div>
+        
         <h1>报名表单</h1>
         
         <!-- 消息提示 -->
         <div th:if="${message}" th:class="'message ' + (${success} ? 'success' : 'error')" th:text="${message}"></div>
         
-        <form action="/registration/submit" method="post" th:object="${registration}">
+        <form id="registrationForm" action="/registration/submit" method="post" th:object="${registration}">
             <!-- 个人信息 -->
-            <h2 style="margin-bottom: 20px; color: #333; border-bottom: 2px solid #007bff; padding-bottom: 10px;">个人信息</h2>
-            
-            <div class="form-group">
-                <label for="name">姓名 <span class="required">*</span></label>
-                <input type="text" id="name" name="name" th:field="*{name}" required placeholder="请输入您的姓名">
-            </div>
-            
-            <div class="form-group">
-                <label for="idCard">身份证号 <span class="required">*</span></label>
-                <input type="text" id="idCard" name="idCard" th:field="*{idCard}" required placeholder="请输入18位身份证号" maxlength="18">
-                <div class="note">请输入18位身份证号码</div>
-            </div>
-            
-            <div class="form-group">
-                <label for="phone">联系电话 <span class="required">*</span></label>
-                <input type="text" id="phone" name="phone" th:field="*{phone}" required placeholder="请输入11位手机号码" maxlength="11">
-                <div class="note">请输入11位手机号码</div>
-            </div>
-            
-            <div class="form-group">
-                <label for="email">电子邮箱</label>
-                <input type="email" id="email" name="email" th:field="*{email}" placeholder="请输入电子邮箱（选填）">
-            </div>
-            
-            <div class="form-group">
-                <label for="address">联系地址</label>
-                <textarea id="address" name="address" th:field="*{address}" placeholder="请输入联系地址（选填）"></textarea>
+            <div class="form-section">
+                <div class="section-title">基本信息 <span style="font-weight: normal; color: #718096; font-size: 0.85em;">（带 <span class="required">*</span> 为必填项）</span></div>
+                
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label for="name">姓名<span class="required">*</span></label>
+                        <input type="text" id="name" name="name" th:field="*{name}" placeholder="请输入您的姓名">
+                        <div class="error-message" id="nameError"></div>
+                    </div>
+                    
+                    <div class="form-group half">
+                        <label for="phone">联系电话<span class="required">*</span></label>
+                        <input type="text" id="phone" name="phone" th:field="*{phone}" placeholder="请输入11位手机号" maxlength="11">
+                        <div class="error-message" id="phoneError"></div>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label for="idCard">身份证号<span class="required">*</span></label>
+                        <input type="text" id="idCard" name="idCard" th:field="*{idCard}" placeholder="请输入18位身份证号" maxlength="18">
+                        <div class="error-message" id="idCardError"></div>
+                    </div>
+                    
+                    <div class="form-group half">
+                        <label for="email">电子邮箱</label>
+                        <input type="email" id="email" name="email" th:field="*{email}" placeholder="请输入邮箱（选填）">
+                        <div class="error-message" id="emailError"></div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="address">联系地址</label>
+                    <textarea id="address" name="address" th:field="*{address}" placeholder="请输入详细地址（选填）"></textarea>
+                    <div class="error-message" id="addressError"></div>
+                </div>
             </div>
             
             <!-- 报名项目 -->
-            <h2 style="margin-bottom: 20px; color: #333; border-bottom: 2px solid #007bff; padding-bottom: 10px; margin-top: 40px;">报名项目</h2>
-            
-            <div class="form-group">
-                <label for="program">选择报名项目 <span class="required">*</span></label>
-                <select id="program" name="program.id" required>
-                    <option value="">请选择报名项目</option>
-                    <option th:each="program : ${programs}" 
-                            th:value="${program.id}" 
-                            th:text="${program.name + ' (剩余名额: ' + (program.maxParticipants - program.currentParticipants) + ')'}"
-                            th:disabled="${program.currentParticipants >= program.maxParticipants}">
-                    </option>
-                </select>
-                <div class="note">请选择您要报名的项目，已报满的项目无法选择</div>
+            <div class="form-section">
+                <div class="section-title">选择项目</div>
+                
+                <div class="form-group">
+                    <label for="program">报名项目<span class="required">*</span></label>
+                    <select id="program" name="program.id" required>
+                        <option value="">请选择报名项目</option>
+                        <option th:each="program : ${programs}" 
+                                th:value="${program.id}" 
+                                th:text="${program.name + ' (剩余: ' + (program.maxParticipants - program.currentParticipants) + '人)'}"
+                                th:disabled="${program.currentParticipants >= program.maxParticipants}"
+                                th:attr="data-description=${program.description}">
+                        </option>
+                    </select>
+                    <div class="error-message" id="programError"></div>
+                    <div class="program-info" id="programInfo"></div>
+                </div>
             </div>
             
             <!-- 按钮组 -->
             <div class="button-group">
-                <button type="submit" class="btn">提交报名</button>
-                <button type="reset" class="btn btn-secondary">重置表单</button>
+                <button type="submit" class="btn" id="submitBtn">提交报名</button>
+                <button type="button" class="btn btn-secondary" onclick="resetForm()">重置</button>
                 <a href="/" class="btn btn-secondary">返回首页</a>
             </div>
         </form>
     </div>
+    
+    <script>
+        // 表单验证
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('registrationForm');
+            const submitBtn = document.getElementById('submitBtn');
+            const programSelect = document.getElementById('program');
+            const programInfo = document.getElementById('programInfo');
+            
+            // 项目描述显示
+            programSelect.addEventListener('change', function() {
+                const selectedOption = this.options[this.selectedIndex];
+                if (selectedOption.value && selectedOption.dataset.description) {
+                    programInfo.textContent = '项目介绍：' + selectedOption.dataset.description;
+                    programInfo.classList.add('show');
+                } else {
+                    programInfo.classList.remove('show');
+                }
+                hideError('program');
+            });
+            
+            // 实时验证
+            document.getElementById('name').addEventListener('blur', function() {
+                validateName();
+            });
+            
+            document.getElementById('phone').addEventListener('blur', function() {
+                validatePhone();
+            });
+            
+            document.getElementById('idCard').addEventListener('blur', function() {
+                validateIdCard();
+            });
+            
+            document.getElementById('email').addEventListener('blur', function() {
+                validateEmail();
+            });
+            
+            // 表单提交前验证
+            form.addEventListener('submit', function(e) {
+                let isValid = true;
+                
+                if (!validateName()) isValid = false;
+                if (!validatePhone()) isValid = false;
+                if (!validateIdCard()) isValid = false;
+                if (!validateEmail()) isValid = false;
+                if (!validateProgram()) isValid = false;
+                
+                if (!isValid) {
+                    e.preventDefault();
+                } else {
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = '提交中...';
+                }
+            });
+        });
+        
+        function validateName() {
+            const name = document.getElementById('name').value.trim();
+            if (!name) {
+                showError('name', '请输入姓名');
+                return false;
+            }
+            if (name.length < 2 || name.length > 50) {
+                showError('name', '姓名长度应在2-50个字符之间');
+                return false;
+            }
+            hideError('name');
+            return true;
+        }
+        
+        function validatePhone() {
+            const phone = document.getElementById('phone').value.trim();
+            if (!phone) {
+                showError('phone', '请输入联系电话');
+                return false;
+            }
+            const phoneRegex = /^1[3-9]\d{9}$/;
+            if (!phoneRegex.test(phone)) {
+                showError('phone', '请输入正确的11位手机号码');
+                return false;
+            }
+            hideError('phone');
+            return true;
+        }
+        
+        function validateIdCard() {
+            const idCard = document.getElementById('idCard').value.trim();
+            if (!idCard) {
+                showError('idCard', '请输入身份证号');
+                return false;
+            }
+            const idCardRegex = /^[1-9]\d{5}(18|19|20)\d{2}((0[1-9])|(1[0-2]))(([0-2][1-9])|10|20|30|31)\d{3}[0-9Xx]$/;
+            if (!idCardRegex.test(idCard)) {
+                showError('idCard', '请输入正确的18位身份证号');
+                return false;
+            }
+            hideError('idCard');
+            return true;
+        }
+        
+        function validateEmail() {
+            const email = document.getElementById('email').value.trim();
+            if (email) {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    showError('email', '请输入正确的邮箱格式');
+                    return false;
+                }
+            }
+            hideError('email');
+            return true;
+        }
+        
+        function validateProgram() {
+            const program = document.getElementById('program').value;
+            if (!program) {
+                showError('program', '请选择报名项目');
+                return false;
+            }
+            hideError('program');
+            return true;
+        }
+        
+        function showError(field, message) {
+            const input = document.getElementById(field);
+            const errorDiv = document.getElementById(field + 'Error');
+            if (input) {
+                input.classList.add('error');
+            }
+            if (errorDiv) {
+                errorDiv.textContent = message;
+                errorDiv.classList.add('show');
+            }
+        }
+        
+        function hideError(field) {
+            const input = document.getElementById(field);
+            const errorDiv = document.getElementById(field + 'Error');
+            if (input) {
+                input.classList.remove('error');
+            }
+            if (errorDiv) {
+                errorDiv.classList.remove('show');
+            }
+        }
+        
+        function resetForm() {
+            document.getElementById('registrationForm').reset();
+            document.querySelectorAll('.error').forEach(el => el.classList.remove('error'));
+            document.querySelectorAll('.error-message').forEach(el => el.classList.remove('show'));
+            document.getElementById('programInfo').classList.remove('show');
+            document.getElementById('submitBtn').disabled = false;
+            document.getElementById('submitBtn').textContent = '提交报名';
+        }
+    </script>
 </body>
 </html>
